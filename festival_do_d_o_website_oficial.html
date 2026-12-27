@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festival Cultural e Gastronómico do Dão | Viseu</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome for clean icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dao: {
+              burgundy: '#5C1A2A',
+              'burgundy-dark': '#42121E',
+              cream: '#FAF8F5',
+              sand: '#F2ECE4',
+              charcoal: '#1E1E1E',
+              muted: '#5A534E',
+              gold: '#B08D57',
+              'gold-light': '#D4B98A',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle editorial animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B08D57;
+      border-radius: 9999px;
+    }
+
+    /* Hero subtle vineyard gradient overlay */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(176, 141, 87, 0.22) 0%, rgba(92, 26, 42, 0) 55%),
+        linear-gradient(135deg, #2D0C14 0%, #5C1A2A 55%, #3B101B 100%);
+    }
+
+    /* Accordion smooth transition */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+  </style>
+</head>
+<body class="bg-dao-cream text-dao-charcoal font-sans antialiased selection:bg-dao-burgundy selection:text-dao-cream">
+
+  <!-- 1. STICKY MINIMALIST HEADER -->
+  <header class="sticky top-0 z-40 bg-dao-cream/90 backdrop-blur-md border-b border-dao-charcoal/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#topo" class="flex items-center gap-3 group">
+          <span class="w-9 h-9 rounded-full bg-dao-burgundy text-dao-cream flex items-center justify-center text-sm font-serif font-bold tracking-wider">
+            FD
+          </span>
+          <div class="leading-tight">
+            <span class="block font-serif text-lg sm:text-xl font-semibold text-dao-burgundy tracking-tight">
+              Festival do Dão
+            </span>
+            <span class="block text-[10px] uppercase tracking-[0.2em] text-dao-muted">
+              Viseu · Cultura & Gastronomia
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-dao-charcoal/80">
+          <a href="#sobre" class="hover:text-dao-burgundy transition-colors">Sobre</a>
+          <a href="#programacao" class="hover:text-dao-burgundy transition-colors">Programação</a>
+          <a href="#experiencia" class="hover:text-dao-burgundy transition-colors">Experiência</a>
+          <a href="#bilhetes" class="hover:text-dao-burgundy transition-colors">Bilhetes</a>
+          <a href="#faq" class="hover:text-dao-burgundy transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="openTicketModal('Passe 3 Dias', 25)"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-dao-burgundy text-dao-cream text-sm font-medium hover:bg-dao-burgundy-dark transition-all shadow-sm hover:shadow"
+          >
+            Comprar Bilhete
+          </button>
+          <button
+            id="mobileMenuBtn"
+            aria-label="Abrir menu"
+            class="md:hidden p-2.5 rounded-full text-dao-charcoal hover:bg-dao-sand transition-colors"
+          >
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-dao-cream border-t border-dao-charcoal/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#sobre" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-dao-sand">Sobre</a>
+      <a href="#programacao" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-dao-sand">Programação</a>
+      <a href="#experiencia" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-dao-sand">Experiência</a>
+      <a href="#bilhetes" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-dao-sand">Bilhetes</a>
+      <a href="#faq" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-dao-sand">FAQ</a>
+      <button
+        onclick="openTicketModal('Passe 3 Dias', 25); document.getElementById('mobileMenu').classList.add('hidden');"
+        class="w-full mt-2 px-5 py-3 rounded-full bg-dao-burgundy text-dao-cream text-sm font-medium"
+      >
+        Comprar Bilhete
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="topo" class="hero-bg relative overflow-hidden text-dao-cream">
+    <!-- Decorative subtle border/arc -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: radial-gradient(#D4B98A 1px, transparent 1px); background-size: 32px 32px;">
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="flex flex-wrap gap-2.5 text-xs font-medium tracking-wide uppercase">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dao-gold-light/30 text-dao-gold-light">
+              3 Dias
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dao-gold-light/30 text-dao-gold-light">
+              Viseu & Região do Dão
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-dao-gold-light/30 text-dao-gold-light">
+              Entrada em Família
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
+            Festival Cultural e Gastronómico do Dão
+          </h1>
+
+          <p class="text-base sm:text-lg text-dao-cream/85 max-w-xl leading-relaxed font-light">
+            Três dias de cultura, vinhos, gastronomia, artesanato e música no coração da região de Viseu.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button
+              onclick="openTicketModal('Passe 3 Dias', 25)"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-dao-gold text-dao-charcoal font-semibold text-sm hover:bg-dao-gold-light transition-all shadow-lg"
+            >
+              Garantir Bilhete
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+            <a
+              href="#programacao"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-dao-cream/35 text-dao-cream font-medium text-sm hover:bg-white/10 transition-all"
+            >
+              Ver Programação
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-dao-gold-light/25 bg-dao-burgundy-dark/60 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x950/42121E/D4B98A?text=Vinhos+do+Dao'"
+              alt="Degustação de vinhos do Dão ao entardecer"
+              class="w-full h-80 sm:h-96 lg:h-[430px] object-cover opacity-90"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-dao-gold-light">Edição de Outono</p>
+                <p class="font-serif text-xl font-semibold text-white mt-0.5">Parque da Cidade · Viseu</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-dao-gold/20 border border-dao-gold-light/40 text-dao-gold-light text-xs font-medium">
+                18–20 Set
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT & HIGHLIGHTS (4 CORE PILLARS) -->
+  <section id="sobre" class="py-20 sm:py-28 bg-dao-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-dao-gold font-semibold mb-3">A Essência do Evento</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-dao-burgundy tracking-tight">
+          O melhor da tradição regional numa experiência contemporânea
+        </h2>
+        <p class="mt-4 text-dao-muted leading-relaxed">
+          Reunimos produtores locais, chefs, artesãos e artistas num recinto pensado para ser descoberto com calma — seja com amigos, em casal ou em família.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pillar 1 -->
+        <article class="reveal bg-white rounded-2xl p-7 border border-dao-charcoal/8 hover:border-dao-gold/50 transition-all hover:-translate-y-1 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-dao-burgundy/10 text-dao-burgundy flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-wine-glass"></i>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-dao-charcoal mb-2.5">
+            Produtores Regionais & Vinhos
+          </h3>
+          <p class="text-sm text-dao-muted leading-relaxed">
+            Mais de 40 bancas de vinhos do Dão, queijos artesanais, enchidos, mel e doçaria tradicional diretamente do produtor.
+          </p>
+        </article>
+
+        <!-- Pillar 2 -->
+        <article class="reveal bg-white rounded-2xl p-7 border border-dao-charcoal/8 hover:border-dao-gold/50 transition-all hover:-translate-y-1 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-dao-gold/15 text-dao-gold flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-dao-charcoal mb-2.5">
+            Degustações & Workshops
+          </h3>
+          <p class="text-sm text-dao-muted leading-relaxed">
+            Provas comentadas por enólogos e sessões práticas de cozinha regional com chefs convidados da região de Viseu.
+          </p>
+        </article>
+
+        <!-- Pillar 3 -->
+        <article class="reveal bg-white rounded-2xl p-7 border border-dao-charcoal/8 hover:border-dao-gold/50 transition-all hover:-translate-y-1 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-dao-burgundy/10 text-dao-burgundy flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-dao-charcoal mb-2.5">
+            Música & Cultura
+          </h3>
+          <p class="text-sm text-dao-muted leading-relaxed">
+            Concertos ao pôr do sol, fado, grupos tradicionais, artesanato ao vivo e momentos culturais para todas as idades.
+          </p>
+        </article>
+
+        <!-- Pillar 4 -->
+        <article class="reveal bg-white rounded-2xl p-7 border border-dao-charcoal/8 hover:border-dao-gold/50 transition-all hover:-translate-y-1 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-dao-gold/15 text-dao-gold flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-people-roof"></i>
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-dao-charcoal mb-2.5">
+            Espaço Família
+          </h3>
+          <p class="text-sm text-dao-muted leading-relaxed">
+            Zona de lazer segura com oficinas criativas infantis, jogos tradicionais, zonas de sombra e acessibilidade total.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 3-DAY PROGRAM -->
+  <section id="programacao" class="py-20 sm:py-28 bg-dao-sand/60 border-y border-dao-charcoal/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-dao-gold font-semibold mb-3">Agenda Oficial</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-dao-burgundy tracking-tight">
+            Programação dos 3 Dias
+          </h2>
+        </div>
+
+        <!-- Day Tabs -->
+        <div class="inline-flex p-1.5 rounded-full bg-white border border-dao-charcoal/10 shadow-sm self-start">
+          <button data-day="1" class="day-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-dao-burgundy text-dao-cream">
+            Dia 1 · Sexta
+          </button>
+          <button data-day="2" class="day-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-dao-muted hover:text-dao-charcoal">
+            Dia 2 · Sábado
+          </button>
+          <button data-day="3" class="day-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-dao-muted hover:text-dao-charcoal">
+            Dia 3 · Domingo
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2 mb-8 reveal">
+        <button data-cat="Todos" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-dao-charcoal text-dao-cream">
+          Todos
+        </button>
+        <button data-cat="Gastronomia" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-dao-charcoal border border-dao-charcoal/15 hover:border-dao-burgundy">
+          Gastronomia
+        </button>
+        <button data-cat="Música" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-dao-charcoal border border-dao-charcoal/15 hover:border-dao-burgundy">
+          Música
+        </button>
+        <button data-cat="Workshops" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-dao-charcoal border border-dao-charcoal/15 hover:border-dao-burgundy">
+          Workshops
+        </button>
+        <button data-cat="Família" class="cat-pill px-4 py-1.5 rounded-full text-xs font-medium transition-all bg-white text-dao-charcoal border border-dao-charcoal/15 hover:border-dao-burgundy">
+          Família
+        </button>
+      </div>
+
+      <!-- Schedule Cards Grid -->
+      <div id="scheduleGrid" class="grid md:grid-cols-2 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OMNICHANNEL EXPERIENCE & DIGITAL PASS -->
+  <section id="experiencia" class="py-20 sm:py-28 bg-dao-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-dao-gold font-semibold mb-3">Experiência Omnicanal</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-dao-burgundy tracking-tight">
+          Uma jornada fluida, do primeiro clique à última prova
+        </h2>
+        <p class="mt-4 text-dao-muted leading-relaxed">
+          Todos os nossos canais comunicam entre si em tempo real. Compre online, receba o passe digital e acompanhe alterações de horário ou recomendações personalizadas sem repetir informações.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Interactive Percurso QR Code Card -->
+        <div class="lg:col-span-7 reveal bg-white rounded-3xl p-7 sm:p-9 border border-dao-charcoal/10 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-dao-gold">
+                <i class="fa-solid fa-qrcode"></i> Gamificação
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-dao-charcoal mt-1">
+                Percurso QR Code dos Produtores
+              </h3>
+            </div>
+            <span id="qrProgressBadge" class="px-3.5 py-1.5 rounded-full bg-dao-burgundy/10 text-dao-burgundy text-xs font-semibold">
+              0 / 4 carimbos
+            </span>
+          </div>
+
+          <p class="text-sm text-dao-muted mb-6">
+            Visite as 4 paragens abaixo no recinto, leia o QR Code com o telemóvel e desbloqueie uma <strong>lembrança regional exclusiva</strong>. Clique para simular a leitura:
+          </p>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 rounded-full bg-dao-sand overflow-hidden mb-6">
+            <div id="qrProgressBar" class="h-full bg-dao-gold transition-all duration-500" style="width: 0%;"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <button onclick="toggleQrStamp(this)" class="qr-stamp flex items-center gap-3.5 p-4 rounded-2xl border border-dao-charcoal/10 hover:border-dao-gold transition-all text-left bg-dao-cream/50">
+              <span class="stamp-icon w-10 h-10 rounded-xl bg-white border border-dao-charcoal/10 flex items-center justify-center text-dao-muted">
+                <i class="fa-solid fa-wine-bottle"></i>
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-dao-charcoal">Adega do Dão</p>
+                <p class="text-xs text-dao-muted">Pavilhão A · Prova livre</p>
+              </div>
+            </button>
+
+            <button onclick="toggleQrStamp(this)" class="qr-stamp flex items-center gap-3.5 p-4 rounded-2xl border border-dao-charcoal/10 hover:border-dao-gold transition-all text-left bg-dao-cream/50">
+              <span class="stamp-icon w-10 h-10 rounded-xl bg-white border border-dao-charcoal/10 flex items-center justify-center text-dao-muted">
+                <i class="fa-solid fa-cheese"></i>
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-dao-charcoal">Queijaria da Serra</p>
+                <p class="text-xs text-dao-muted">Rua dos Sabores · Banca 12</p>
+              </div>
+            </button>
+
+            <button onclick="toggleQrStamp(this)" class="qr-stamp flex items-center gap-3.5 p-4 rounded-2xl border border-dao-charcoal/10 hover:border-dao-gold transition-all text-left bg-dao-cream/50">
+              <span class="stamp-icon w-10 h-10 rounded-xl bg-white border border-dao-charcoal/10 flex items-center justify-center text-dao-muted">
+                <i class="fa-solid fa-hands-holding"></i>
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-dao-charcoal">Artesanato Local</p>
+                <p class="text-xs text-dao-muted">Praça Central · Tenda 4</p>
+              </div>
+            </button>
+
+            <button onclick="toggleQrStamp(this)" class="qr-stamp flex items-center gap-3.5 p-4 rounded-2xl border border-dao-charcoal/10 hover:border-dao-gold transition-all text-left bg-dao-cream/50">
+              <span class="stamp-icon w-10 h-10 rounded-xl bg-white border border-dao-charcoal/10 flex items-center justify-center text-dao-muted">
+                <i class="fa-solid fa-cookie-bite"></i>
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-dao-charcoal">Doçaria Conventual</p>
+                <p class="text-xs text-dao-muted">Jardim Sul · Banca 28</p>
+              </div>
+            </button>
+          </div>
+
+          <div id="qrRewardBanner" class="hidden mt-6 p-4 rounded-2xl bg-dao-burgundy text-dao-cream flex items-center gap-3 text-sm">
+            <i class="fa-solid fa-gift text-dao-gold-light text-lg"></i>
+            <span><strong>Parabéns!</strong> Completou o percurso. Levante o seu brinde regional no Ponto de Informação.</span>
+          </div>
+        </div>
+
+        <!-- Digital Map Overview + Integrated Channels -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <!-- Venue Mini Map Overview -->
+          <div class="bg-dao-burgundy text-dao-cream rounded-3xl p-7 shadow-sm">
+            <h3 class="font-serif text-xl font-semibold mb-3 flex items-center gap-2.5">
+              <i class="fa-solid fa-map-location-dot text-dao-gold-light"></i>
+              Mapa Digital do Recinto
+            </h3>
+            <p class="text-sm text-dao-cream/80 mb-5">
+              Sinalética clara e mapa interativo na App móvel com acessos para mobilidade reduzida, zonas de alimentação e estacionamento gratuito.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white/10">
+                <span class="block text-dao-gold-light font-semibold">Zona A</span>
+                Palco Principal & Música
+              </div>
+              <div class="p-3 rounded-xl bg-white/10">
+                <span class="block text-dao-gold-light font-semibold">Zona B</span>
+                Produtores & Vinhos
+              </div>
+              <div class="p-3 rounded-xl bg-white/10">
+                <span class="block text-dao-gold-light font-semibold">Zona C</span>
+                Workshops & Degustação
+              </div>
+              <div class="p-3 rounded-xl bg-white/10">
+                <span class="block text-dao-gold-light font-semibold">Zona D</span>
+                Espaço Família & Lazer
+              </div>
+            </div>
+          </div>
+
+          <!-- Integrated Support Channels -->
+          <div class="bg-white rounded-3xl p-7 border border-dao-charcoal/10 shadow-sm">
+            <h3 class="font-serif text-xl font-semibold text-dao-charcoal mb-4">
+              Canais Integrados de Apoio
+            </h3>
+            <div class="flex flex-wrap gap-2.5 text-xs font-medium">
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-dao-sand text-dao-charcoal">
+                <i class="fa-solid fa-globe text-dao-burgundy"></i> Website
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-dao-sand text-dao-charcoal">
+                <i class="fa-solid fa-mobile-screen text-dao-burgundy"></i> App Móvel
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-dao-sand text-dao-charcoal">
+                <i class="fa-brands fa-whatsapp text-dao-burgundy"></i> WhatsApp
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-dao-sand text-dao-charcoal">
+                <i class="fa-brands fa-instagram text-dao-burgundy"></i> Instagram
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-dao-sand text-dao-charcoal">
+                <i class="fa-solid fa-phone text-dao-burgundy"></i> Telefone
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TICKETS & REGISTRATION -->
+  <section id="bilhetes" class="py-20 sm:py-28 bg-dao-sand/60 border-t border-dao-charcoal/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-dao-gold font-semibold mb-3">Bilheteira Digital</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-dao-burgundy tracking-tight">
+          Escolha o seu passe
+        </h2>
+        <p class="mt-3 text-dao-muted">
+          Compra simples, segura e com confirmação imediata por e-mail e na aplicação do evento.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7 items-stretch">
+        <!-- Card 1 -->
+        <div class="reveal bg-white rounded-3xl p-8 border border-dao-charcoal/10 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-dao-muted font-semibold">Flexível</p>
+            <h3 class="font-serif text-2xl font-bold text-dao-charcoal mt-1">Passe 1 Dia</h3>
+            <p class="mt-4 flex items-baseline gap-1">
+              <span class="font-serif text-4xl font-bold text-dao-burgundy">12€</span>
+              <span class="text-sm text-dao-muted">/ pessoa</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-dao-muted">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold"></i> Acesso completo ao recinto (1 dia)</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold"></i> Copo oficial do festival</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold"></i> Concertos e atividades culturais</li>
+            </ul>
+          </div>
+          <button
+            onclick="openTicketModal('Passe 1 Dia', 12)"
+            class="mt-8 w-full py-3 rounded-full border border-dao-burgundy text-dao-burgundy font-medium text-sm hover:bg-dao-burgundy hover:text-dao-cream transition-all"
+          >
+            Selecionar Passe
+          </button>
+        </div>
+
+        <!-- Card 2 (Featured) -->
+        <div class="reveal bg-dao-burgundy text-dao-cream rounded-3xl p-8 flex flex-col justify-between shadow-xl ring-2 ring-dao-gold relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-dao-gold text-dao-charcoal text-[11px] font-bold uppercase tracking-wider">
+            Mais Popular
+          </span>
+          <div>
+            <p class="text-xs uppercase tracking-widest text-dao-gold-light font-semibold">Experiência Total</p>
+            <h3 class="font-serif text-2xl font-bold mt-1">Passe 3 Dias</h3>
+            <p class="mt-4 flex items-baseline gap-1">
+              <span class="font-serif text-4xl font-bold text-white">25€</span>
+              <span class="text-sm text-dao-cream/75">/ pessoa</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-dao-cream/90">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold-light"></i> Acesso aos 3 dias do festival</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold-light"></i> Copo oficial + 2 senhas de degustação</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold-light"></i> Prioridade na inscrição de workshops</li>
+            </ul>
+          </div>
+          <button
+            onclick="openTicketModal('Passe 3 Dias', 25)"
+            class="mt-8 w-full py-3 rounded-full bg-dao-gold text-dao-charcoal font-semibold text-sm hover:bg-dao-gold-light transition-all"
+          >
+            Garantir Passe 3 Dias
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="reveal bg-white rounded-3xl p-8 border border-dao-charcoal/10 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-dao-muted font-semibold">2 Adultos + 2 Crianças</p>
+            <h3 class="font-serif text-2xl font-bold text-dao-charcoal mt-1">Pack Família</h3>
+            <p class="mt-4 flex items-baseline gap-1">
+              <span class="font-serif text-4xl font-bold text-dao-burgundy">30€</span>
+              <span class="text-sm text-dao-muted">/ dia</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-dao-muted">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold"></i> Entrada para toda a família</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold"></i> Acesso ilimitado ao Espaço Família</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-dao-gold"></i> 2 copos oficiais + mapa interativo</li>
+            </ul>
+          </div>
+          <button
+            onclick="openTicketModal('Pack Família', 30)"
+            class="mt-8 w-full py-3 rounded-full border border-dao-burgundy text-dao-burgundy font-medium text-sm hover:bg-dao-burgundy hover:text-dao-cream transition-all"
+          >
+            Selecionar Pack
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ ACCORDION & NEWSLETTER -->
+  <section id="faq" class="py-20 sm:py-28 bg-dao-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-dao-gold font-semibold mb-3">Dúvidas Frequentes</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-dao-burgundy tracking-tight">
+          Perguntas Frequentes
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal" id="faqContainer">
+        <!-- FAQ Items -->
+        <div class="bg-white rounded-2xl border border-dao-charcoal/10 overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-dao-charcoal">
+            O recinto tem acessibilidade para pessoas com mobilidade reduzida?
+            <i class="fa-solid fa-plus text-dao-gold text-xs transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-dao-muted leading-relaxed">
+            <p class="pb-5">Sim. Todo o recinto dispõe de percursos planos e rampas, casas de banho adaptadas, lugares reservados junto ao palco e uma equipa de apoio dedicada na entrada principal.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-dao-charcoal/10 overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-dao-charcoal">
+            Onde posso estacionar?
+            <i class="fa-solid fa-plus text-dao-gold text-xs transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-dao-muted leading-relaxed">
+            <p class="pb-5">Existem 3 parques de estacionamento gratuitos a menos de 5 minutos a pé do Parque da Cidade, todos sinalizados no Google Maps e na aplicação do evento.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-dao-charcoal/10 overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-dao-charcoal">
+            Como funciona a validação dos bilhetes digitais?
+            <i class="fa-solid fa-plus text-dao-gold text-xs transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-dao-muted leading-relaxed">
+            <p class="pb-5">Após a compra online recebe um bilhete com QR Code por e-mail. Basta apresentá-lo no ecrã do telemóvel (ou impresso) à entrada para uma validação rápida sem filas.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-dao-charcoal/10 overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-dao-charcoal">
+            Quais são os horários do festival?
+            <i class="fa-solid fa-plus text-dao-gold text-xs transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-dao-muted leading-relaxed">
+            <p class="pb-5">Sexta-feira das 17h00 às 23h30; Sábado das 11h00 às 00h00; Domingo das 11h00 às 21h00.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-dao-charcoal/10 overflow-hidden">
+          <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-sm sm:text-base text-dao-charcoal">
+            Crianças pagam bilhete? São permitidos animais?
+            <i class="fa-solid fa-plus text-dao-gold text-xs transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-dao-muted leading-relaxed">
+            <p class="pb-5">Crianças até aos 10 anos têm entrada gratuita quando acompanhadas por um adulto. Animais de estimação são bem-vindos nas áreas exteriores desde que com trela.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Newsletter / Pre-sale Form -->
+      <div class="mt-16 reveal bg-white rounded-3xl p-8 sm:p-10 border border-dao-charcoal/10 text-center shadow-sm">
+        <h3 class="font-serif text-2xl font-bold text-dao-burgundy">
+          Receba o guia digital do visitante
+        </h3>
+        <p class="text-sm text-dao-muted mt-2 max-w-md mx-auto">
+          Subscreva para receber novidades da programação, alterações em tempo real e acesso antecipado à próxima edição.
+        </p>
+        <form id="newsletterForm" class="mt-6 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input
+            type="email"
+            id="newsletterEmail"
+            required
+            placeholder="o-seu-email@exemplo.pt"
+            class="flex-1 px-4 py-3 rounded-full bg-dao-cream border border-dao-charcoal/15 text-sm focus:outline-none focus:border-dao-burgundy"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-full bg-dao-burgundy text-dao-cream text-sm font-medium hover:bg-dao-burgundy-dark transition-colors"
+          >
+            Subscrever
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. MINIMALIST FOOTER -->
+  <footer class="bg-dao-charcoal text-dao-cream/80 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-serif text-2xl font-semibold text-dao-cream">Festival do Dão</span>
+          <p class="text-xs text-dao-cream/60 mt-1.5">
+            Parque da Cidade · Viseu, Portugal
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-sm">
+          <a href="#" class="hover:text-dao-gold-light transition-colors flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i> +351 910 000 000
+          </a>
+          <a href="mailto:info@festivaldodao.pt" class="hover:text-dao-gold-light transition-colors flex items-center gap-2">
+            <i class="fa-regular fa-envelope"></i> info@festivaldodao.pt
+          </a>
+          <a href="#" class="hover:text-dao-gold-light transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-phone"></i> +351 232 000 000
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dao-cream/55">
+        <p>© 2026 Festival Cultural e Gastronómico do Dão. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-4 text-base">
+          <a href="#" aria-label="Instagram" class="hover:text-dao-gold-light transition-colors"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook" class="hover:text-dao-gold-light transition-colors"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE TICKET MODAL -->
+  <div id="ticketModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-dao-cream rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-dao-charcoal/10 relative max-h-[90vh] overflow-y-auto">
+      <button
+        onclick="closeTicketModal()"
+        aria-label="Fechar janela"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-dao-sand text-dao-charcoal hover:bg-dao-burgundy hover:text-white transition-colors flex items-center justify-center"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Step 1: Form -->
+      <div id="modalFormStep">
+        <p class="text-xs uppercase tracking-[0.2em] text-dao-gold font-semibold">Reserva Digital</p>
+        <h3 id="modalPassName" class="font-serif text-2xl font-bold text-dao-burgundy mt-1">Passe 3 Dias</h3>
+        <p class="text-sm text-dao-muted mt-1">Preço unitário: <strong id="modalPassPrice">25€</strong></p>
+
+        <form id="ticketForm" class="mt-6 space-y-4">
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-dao-charcoal/10">
+            <span class="text-sm font-medium">Quantidade</span>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="changeQty(-1)" class="w-8 h-8 rounded-full bg-dao-sand font-bold hover:bg-dao-burgundy hover:text-white transition-colors">−</button>
+              <span id="modalQty" class="font-semibold w-5 text-center">1</span>
+              <button type="button" onclick="changeQty(1)" class="w-8 h-8 rounded-full bg-dao-sand font-bold hover:bg-dao-burgundy hover:text-white transition-colors">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-dao-muted mb-1">Nome completo</label>
+            <input type="text" id="buyerName" required placeholder="Ex: Mariana Silva"
+                   class="w-full px-4 py-2.5 rounded-xl bg-white border border-dao-charcoal/15 text-sm focus:outline-none focus:border-dao-burgundy" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-dao-muted mb-1">E-mail</label>
+            <input type="email" id="buyerEmail" required placeholder="mariana@exemplo.pt"
+                   class="w-full px-4 py-2.5 rounded-xl bg-white border border-dao-charcoal/15 text-sm focus:outline-none focus:border-dao-burgundy" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-dao-muted mb-2">Preferências (para recomendações personalizadas)</label>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-dao-charcoal/15">
+                <input type="checkbox" value="Gastronomia" class="accent-dao-burgundy" checked /> Gastronomia
+              </label>
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-dao-charcoal/15">
+                <input type="checkbox" value="Música" class="accent-dao-burgundy" /> Música
+              </label>
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-dao-charcoal/15">
+                <input type="checkbox" value="Workshops" class="accent-dao-burgundy" /> Workshops
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-dao-charcoal/10 flex items-center justify-between text-sm">
+            <span class="text-dao-muted">Total a pagar</span>
+            <span id="modalTotal" class="font-serif text-2xl font-bold text-dao-burgundy">25€</span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-dao-burgundy text-dao-cream font-medium text-sm hover:bg-dao-burgundy-dark transition-all">
+            Confirmar Reserva (Simulação)
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Digital Ticket Confirmation -->
+      <div id="modalSuccessStep" class="hidden text-center py-2">
+        <div class="w-12 h-12 rounded-full bg-dao-gold/20 text-dao-gold flex items-center justify-center text-xl mx-auto mb-3">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-dao-burgundy">Bilhete Emitido!</h3>
+        <p class="text-xs text-dao-muted mt-1">Confirmação enviada para <span id="confEmail" class="font-medium text-dao-charcoal"></span></p>
+
+        <div class="mt-6 bg-white rounded-2xl p-5 border border-dashed border-dao-burgundy/40 text-left space-y-3">
+          <div class="flex justify-between text-xs text-dao-muted">
+            <span id="confPass">Passe 3 Dias</span>
+            <span id="confQty" class="font-semibold text-dao-charcoal">x1</span>
+          </div>
+          <p id="confName" class="font-serif text-lg font-semibold text-dao-charcoal"></p>
+          <!-- Generated Mock QR Code SVG -->
+          <div class="py-3 flex justify-center">
+            <svg width="112" height="112" viewBox="0 0 21 21" class="bg-white p-1.5 rounded-lg border border-dao-charcoal/10" fill="#1E1E1E">
+              <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zm12-2h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3zm7-14h2v2H9V2zm3 0h1v3h-1V2zm-3 4h1v2H9V6zm2 2h3v1h-3V8zm3-2h1v1h-1V6zM2 9h2v2H2V9zm4 0h3v1H6V9zm4 2h2v3h-2v-3zm3 0h3v2h-3v-2zm4-1h2v2h-2v-2zm-4 4h2v2h-2v-2zm3 1h2v3h-2v-3zm3 0h2v2h-2v-2zm-7 3h3v2h-3v-2zm-4-1h2v2H9v-2z"/>
+            </svg>
+          </div>
+          <p class="text-[11px] text-center text-dao-muted">Código de validação: <strong id="confCode" class="text-dao-burgundy">DAO-2026-841</strong></p>
+        </div>
+
+        <button onclick="closeTicketModal()" class="mt-6 w-full py-3 rounded-full bg-dao-burgundy text-dao-cream text-sm font-medium">
+          Concluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3.5 rounded-2xl bg-dao-charcoal text-dao-cream text-sm shadow-xl flex items-center gap-3">
+    <i class="fa-solid fa-circle-check text-dao-gold-light"></i>
+    <span id="toastMsg">Mensagem</span>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Schedule Data
+    const scheduleData = [
+      // Dia 1 - Sexta
+      { day: '1', time: '17:30', title: 'Abertura Oficial & Brinde do Dão', place: 'Praça Central', cat: 'Gastronomia', desc: 'Abertura das bancas regionais acompanhada pela primeira prova comentada de vinhos da colheita.' },
+      { day: '1', time: '19:00', title: 'Workshop: Queijos & Compotas da Beira', place: 'Tenda Sabores', cat: 'Workshops', desc: 'Harmonização prática com produtores locais e dicas de empratamento.' },
+      { day: '1', time: '21:30', title: 'Noite de Fado & Guitarradas', place: 'Palco Principal', cat: 'Música', desc: 'Concerto intimista sob as estrelas com vozes da região de Viseu.' },
+      { day: '1', time: '18:00', title: 'Atelier de Pintura com Uvas', place: 'Espaço Família', cat: 'Família', desc: 'Oficina criativa para os mais novos descobrirem a cultura da vindima.' },
+
+      // Dia 2 - Sábado
+      { day: '2', time: '11:30', title: 'Showcooking: Vitela à Moda de Lafões', place: 'Tenda Sabores', cat: 'Gastronomia', desc: 'Demonstração ao vivo com degustação gratuita para os participantes.' },
+      { day: '2', time: '14:30', title: 'Jogos Tradicionais em Família', place: 'Jardim Sul', cat: 'Família', desc: 'Tarde animada com malha, arco e oficinas de barro artesanal.' },
+      { day: '2', time: '17:00', title: 'Masterclass: Enologia do Dão', place: 'Pavilhão A', cat: 'Workshops', desc: 'Conheça as castas Touriga Nacional e Encruzado com enólogos convidados.' },
+      { day: '2', time: '22:00', title: 'Concerto ao Pôr do Sol & Folclore', place: 'Palco Principal', cat: 'Música', desc: 'Fusão contemporânea de música portuguesa com raízes tradicionais.' },
+
+      // Dia 3 - Domingo
+      { day: '3', time: '12:00', title: 'Almoço Comunitário de Produtores', place: 'Praça Central', cat: 'Gastronomia', desc: 'Mesas longas com pratos regionais, pão cozido em forno de lenha e vinho do Dão.' },
+      { day: '3', time: '14:00', title: 'Teatro de Marionetas Regionais', place: 'Espaço Família', cat: 'Família', desc: 'Histórias e lendas da região de Viseu contadas de forma divertida.' },
+      { day: '3', time: '16:00', title: 'Oficina de Doçaria Conventual', place: 'Tenda Sabores', cat: 'Workshops', desc: 'Aprenda a preparar os clássicos doces de ovos da tradição beirã.' },
+      { day: '3', time: '19:30', title: 'Encerramento Musical: Coro & Acústico', place: 'Palco Principal', cat: 'Música', desc: 'Despedida festiva e entrega das lembranças do Percurso QR Code.' },
+    ];
+
+    let activeDay = '1';
+    let activeCat = 'Todos';
+
+    function renderSchedule() {
+      const grid = document.getElementById('scheduleGrid');
+      const filtered = scheduleData.filter(item =>
+        item.day === activeDay && (activeCat === 'Todos' || item.cat === activeCat)
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="col-span-2 text-center py-10 text-sm text-dao-muted">Nenhuma atividade encontrada para este filtro.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl p-6 border border-dao-charcoal/8 hover:border-dao-gold/50 transition-all shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-4">
+            <span class="px-3 py-1 rounded-full bg-dao-burgundy/10 text-dao-burgundy text-xs font-semibold">
+              ${item.time}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-dao-sand text-dao-charcoal text-[11px] font-medium">
+              ${item.cat}
+            </span>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-dao-charcoal">${item.title}</h3>
+            <p class="text-sm text-dao-muted mt-2 leading-relaxed">${item.desc}</p>
+          </div>
+          <p class="text-xs text-dao-gold font-medium flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot"></i> ${item.place}
+          </p>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.day-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDay = btn.dataset.day;
+        document.querySelectorAll('.day-tab').forEach(b => {
+          b.classList.remove('bg-dao-burgundy', 'text-dao-cream');
+          b.classList.add('text-dao-muted');
+        });
+        btn.classList.add('bg-dao-burgundy', 'text-dao-cream');
+        btn.classList.remove('text-dao-muted');
+        renderSchedule();
+      });
+    });
+
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          b.classList.remove('bg-dao-charcoal', 'text-dao-cream');
+          b.classList.add('bg-white', 'text-dao-charcoal');
+        });
+        btn.classList.add('bg-dao-charcoal', 'text-dao-cream');
+        btn.classList.remove('bg-white', 'text-dao-charcoal');
+        renderSchedule();
+      });
+    });
+
+    // Gamified QR Trail
+    function toggleQrStamp(btn) {
+      btn.classList.toggle('stamped');
+      const iconBox = btn.querySelector('.stamp-icon');
+      if (btn.classList.contains('stamped')) {
+        btn.classList.add('border-dao-gold', 'bg-dao-gold/10');
+        iconBox.classList.add('bg-dao-burgundy', 'text-white', 'border-dao-burgundy');
+        iconBox.innerHTML = '<i class="fa-solid fa-check"></i>';
+      } else {
+        btn.classList.remove('border-dao-gold', 'bg-dao-gold/10');
+        iconBox.classList.remove('bg-dao-burgundy', 'text-white', 'border-dao-burgundy');
+        iconBox.innerHTML = '<i class="fa-solid fa-qrcode"></i>';
+      }
+
+      const count = document.querySelectorAll('.qr-stamp.stamped').length;
+      document.getElementById('qrProgressBadge').textContent = `${count} / 4 carimbos`;
+      document.getElementById('qrProgressBar').style.width = `${(count / 4) * 100}%`;
+      document.getElementById('qrRewardBanner').classList.toggle('hidden', count < 4);
+    }
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        const isOpen = content.style.maxHeight;
+        document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+        document.querySelectorAll('.faq-btn i').forEach(i => i.style.transform = 'rotate(0deg)');
+        if (!isOpen) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          icon.style.transform = 'rotate(45deg)';
+        }
+      });
+    });
+
+    // Ticket Modal Logic
+    let currentPrice = 25;
+    let currentQty = 1;
+    let currentPass = 'Passe 3 Dias';
+
+    function openTicketModal(name, price) {
+      currentPass = name;
+      currentPrice = price;
+      currentQty = 1;
+      document.getElementById('modalPassName').textContent = name;
+      document.getElementById('modalPassPrice').textContent = `${price}€`;
+      document.getElementById('modalQty').textContent = '1';
+      document.getElementById('modalTotal').textContent = `${price}€`;
+      document.getElementById('modalFormStep').classList.remove('hidden');
+      document.getElementById('modalSuccessStep').classList.add('hidden');
+      const modal = document.getElementById('ticketModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTicketModal() {
+      const modal = document.getElementById('ticketModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function changeQty(delta) {
+      currentQty = Math.max(1, Math.min(10, currentQty + delta));
+      document.getElementById('modalQty').textContent = currentQty;
+      document.getElementById('modalTotal').textContent = `${currentQty * currentPrice}€`;
+    }
+
+    document.getElementById('ticketForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('buyerName').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      document.getElementById('confPass').textContent = currentPass;
+      document.getElementById('confQty').textContent = `x${currentQty}`;
+      document.getElementById('confName').textContent = name;
+      document.getElementById('confEmail').textContent = email;
+      document.getElementById('confCode').textContent = `DAO-2026-${Math.floor(100 + Math.random() * 900)}`;
+      document.getElementById('modalFormStep').classList.add('hidden');
+      document.getElementById('modalSuccessStep').classList.remove('hidden');
+      showToast('Bilhete digital emitido com sucesso!');
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      if (emailInput.value.trim()) {
+        showToast('Obrigado! Guia digital enviado para o seu e-mail.');
+        emailInput.value = '';
+      }
+    });
+
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Initial render
+    renderSchedule();
+  </script>
+</body>
+</html>
